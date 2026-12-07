@@ -17,7 +17,8 @@ permissions:
 jobs:
   ci-cd:
     uses: HSLdevcom/transitdata-shared-workflows/.github/workflows/ci-cd-java.yml@cf3b4bc84592515ef2b9fd12a7956ae790be5bff  # 1.1.2
-    secrets: inherit
+    # The shared workflow declares no workflow_call secrets, so they cannot be passed one by one.
+    secrets: inherit  # zizmor: ignore[secrets-inherit]
     with:
       runTestsInsideDocker: true
 
