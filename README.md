@@ -43,7 +43,7 @@ Requirements:
 
 Launch Docker container with
 
-```docker-compose -f compose-config-file.yml up <service-name>```   
+```docker-compose -f compose-config-file.yml up <service-name>```
 
 ## Configuration
 

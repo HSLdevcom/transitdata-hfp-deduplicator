@@ -12,10 +12,12 @@ COPY .mvn/settings.xml /root/.m2/settings.xml
 COPY src src
 
 RUN --mount=type=secret,id=github_token \
-    export GITHUB_TOKEN="$(cat /run/secrets/github_token)" && \
-    export GITHUB_ACTOR="$GITHUB_ACTOR" && \
+    GITHUB_TOKEN="$(cat /run/secrets/github_token)" && \
+    export GITHUB_TOKEN GITHUB_ACTOR && \
     ./mvnw -B package -DskipTests
 
 FROM hsldevcom/infodevops-docker-base-images:1.1.1-25-java-jre
+RUN useradd --system --uid 10001 --no-create-home app
 COPY --from=build /usr/app/target/transitdata-hfp-deduplicator.jar /usr/app/transitdata-hfp-deduplicator.jar
+USER 10001
 ENTRYPOINT ["java", "-XX:InitialRAMPercentage=10.0", "-XX:MaxRAMPercentage=75.0", "-XX:+ExitOnOutOfMemoryError", "-jar", "/usr/app/transitdata-hfp-deduplicator.jar"]

@@ -1,17 +1,9 @@
+---
 version: 2
 multi-ecosystem-groups:
   hsldevcom-infra:
     schedule:
       interval: "daily"
-    updates:
-      - package-ecosystem: "docker"
-        directory: "/"
-        patterns: ["hsldevcom/*"]
-        multi-ecosystem-group: "hsldevcom-infra"
-      - package-ecosystem: "github-actions"
-        directory: "/"
-        patterns: ["HSLdevcom/*"]
-        multi-ecosystem-group: "hsldevcom-infra"
 updates:
   - package-ecosystem: "maven"
     directory: "/"
@@ -59,6 +51,9 @@ updates:
           - "patch"
   - package-ecosystem: "docker"
     directory: "/"
+    # HSLdevcom base images go to one PR together with HSLdevcom actions
+    multi-ecosystem-group: "hsldevcom-infra"
+    patterns: ["hsldevcom/*"]
     schedule:
       interval: "daily"
     open-pull-requests-limit: 20
@@ -75,6 +70,8 @@ updates:
           - "patch"
   - package-ecosystem: "github-actions"
     directory: "/"
+    multi-ecosystem-group: "hsldevcom-infra"
+    patterns: ["HSLdevcom/*"]
     schedule:
       interval: "daily"
     open-pull-requests-limit: 20
