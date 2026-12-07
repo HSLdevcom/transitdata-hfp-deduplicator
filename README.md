@@ -13,28 +13,25 @@ This project depends on [transitdata-common](https://github.com/HSLdevcom/transi
 
 ### Locally
 
-- ```mvn compile```  
-- ```mvn package```  
+The build reads `transitdata-common` from GitHub Packages, so export a token with `read:packages`
+first: `export GITHUB_TOKEN=<token>`.
+
+- `./mvnw compile`
+- `./mvnw package`
 
 ### Docker image
 
 - Run [this script](build-image.sh) to build the Docker image
 
+CI/CD runs the shared [`ci-cd-java.yml`](https://github.com/HSLdevcom/transitdata-shared-workflows)
+workflow from [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml). Pushes to `main`
+publish `:main`, `:edge` and `:sha-<commit>`; `v*` tags publish the release version.
 
-## Tests:
+## Tests
 
-We're separating our unit & integration tests using [this pattern](https://www.petrikainulainen.net/programming/maven/integration-testing-with-maven/).
-
-Unit tests:
-
-- add test classes under ./src/test with suffix *Test.java
-- `mvn clean test -P unit-test`   
-
-Integration tests:
-
-- add test classes under ./src/integration-test with prefix IT*.java
-- `mvn clean verify -P integration-test`   
-
+- Unit tests: classes under `src/test` with suffix `*Test.java`, run with `./mvnw test`
+- Integration tests: classes with suffix `*IT.java` (Testcontainers, needs Docker), run with
+  `./mvnw verify`
 
 ## Running
 
