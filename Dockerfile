@@ -20,4 +20,4 @@ FROM hsldevcom/infodevops-docker-base-images:1.1.1-25-java-jre
 RUN useradd --system --uid 10001 --no-create-home app
 COPY --from=build /usr/app/target/transitdata-hfp-deduplicator.jar /usr/app/transitdata-hfp-deduplicator.jar
 USER 10001
-ENTRYPOINT ["java", "-XX:InitialRAMPercentage=10.0", "-XX:MaxRAMPercentage=75.0", "-XX:+ExitOnOutOfMemoryError", "-jar", "/usr/app/transitdata-hfp-deduplicator.jar"]
+ENTRYPOINT ["java", "-XX:InitialRAMPercentage=10.0", "-XX:MaxRAMPercentage=50.0", "-XX:+ExitOnOutOfMemoryError", "-jar", "/usr/app/transitdata-hfp-deduplicator.jar"]
