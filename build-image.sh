@@ -1,2 +1,2 @@
 #!/bin/bash
-docker build -t hsldevcom/transitdata-hfp-deduplicator .
+docker build --secret id=github_token,env=GITHUB_TOKEN -t hsldevcom/transitdata-hfp-deduplicator .
